@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Form Testi</title></head>
+<body>
+<h1>Başvuru</h1>
+<label>Ad <input type="text" id="ad"></label>
+<label>Açıklama <textarea name="aciklama"></textarea></label>
+<label><input type="checkbox" id="onay"> Onaylıyorum</label>
+<label><input type="radio" name="seviye" value="baslangic"> Başlangıç</label>
+<label><input type="radio" name="seviye" value="ileri"> İleri</label>
+<select id="ders"><option value="mat">Matematik</option><option value="fiz">Fizik</option></select>
+<p id="yansima"></p>
+<script>
+  document.getElementById('onay').addEventListener('change', function (e) {
+    document.getElementById('yansima').textContent = e.target.checked ? 'onaylandı' : '';
+  });
+</script>
+</body>
+</html>

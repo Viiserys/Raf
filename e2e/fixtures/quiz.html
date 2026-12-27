@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Deneme Sınavı</title>
+<style>.why{display:none}.q.done .why{display:block}</style></head>
+<body>
+<div id="quiz"></div>
+<p>Puan: <span id="skor">0 / 3</span></p>
+<script>
+  // Raf'ta açılan gerçek bir ders sayfasındaki yapının benzeri: şıklar JS ile üretilir, durum bellekte tutulur.
+  const L = 'ABCDE';
+  const Q = [['Soru bir', ['a', 'b', 'c', 'd', 'e'], 2], ['Soru iki', ['a', 'b', 'c', 'd', 'e'], 4], ['Soru üç', ['a', 'b', 'c', 'd', 'e'], 0]];
+  const st = { qa: {} };
+  const $ = (id) => document.getElementById(id);
+  $('quiz').innerHTML = Q.map((q, i) => `<div class="q" id="q${i}"><h4>${q[0]}</h4>${q[1].map((o, j) =>
+    `<label><input type="radio" name="q${i}" id="q${i}o${j}" value="${j}"> ${L[j]}) ${o}</label>`).join('')}<div class="why">Cevap ${L[q[2]]}</div></div>`).join('');
+  function score() { $('skor').textContent = Object.keys(st.qa).filter((i) => st.qa[i] === Q[i][2]).length + ' / ' + Q.length; }
+  $('quiz').addEventListener('change', (e) => {
+    const m = e.target.name && e.target.name.match(/^q(\d+)$/); if (!m) return;
+    st.qa[m[1]] = +e.target.value; $('q' + m[1]).classList.add('done'); score();
+  });
+</script>
+</body>
+</html>

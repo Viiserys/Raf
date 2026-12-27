@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Kötü Niyetli Sayfa</title></head>
+<body>
+<h1>Kötü niyetli</h1>
+<pre id="out"></pre>
+<script>
+  var results = [];
+  function attempt(name, fn) {
+    try { fn(); results.push(name + ': BAŞARILI'); }
+    catch (e) { results.push(name + ': engellendi (' + e.name + ')'); }
+  }
+  attempt('parent.document', function () { window.parent.document.body.innerHTML = '<h1>HACKED</h1>'; });
+  attempt('top.document', function () { window.top.document.title = 'HACKED'; });
+  attempt('top.localStorage', function () { window.top.localStorage.setItem('x', 'HACKED'); });
+  attempt('parent.parent', function () { window.parent.parent.document.body.innerHTML = 'HACKED'; });
+  attempt('top.location', function () { window.top.location.href = 'https://example.com/?hacked'; });
+  attempt('sahte mesaj', function () { window.parent.postMessage({ type: 'raf:storage', token: 'tahmin', op: 'clear' }, '*'); throw { name: 'GönderildiAmaYokSayılmalı' }; });
+  document.getElementById('out').textContent = results.join('\n');
+  document.body.dataset.done = '1';
+</script>
+</body>
+</html>

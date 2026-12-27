@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Grafik Testi</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<h1>Haftalık çalışma</h1>
+<div style="width:600px;height:300px"><canvas id="c"></canvas></div>
+<script>
+  try {
+    var chart = new Chart(document.getElementById('c'), {
+      type: 'bar',
+      data: { labels: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum'], datasets: [{ label: 'Saat', data: [2, 3, 1, 4, 2], backgroundColor: '#7c4a1e' }] },
+      options: { animation: false, responsive: false }
+    });
+    var cv = document.getElementById('c');
+    var px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    var painted = 0;
+    for (var i = 3; i < px.length; i += 4) if (px[i] > 0) painted++;
+    document.body.dataset.chart = typeof Chart === 'function' ? 'ok' : 'yok';
+    document.body.dataset.painted = String(painted);
+  } catch (e) {
+    document.body.dataset.chart = 'hata: ' + e.message;
+  }
+</script>
+</body>
+</html>

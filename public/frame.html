@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Raf belge çerçevesi</title>
+    <!--
+      Bu sayfa ana uygulama ile belge iframe'i arasında bir aktarıcıdır.
+      Bilerek kendi CSP'si yoktur: srcdoc belgeleri bu sayfanın politikasını miras alır,
+      böylece ana uygulamanın sıkı CSP'si belgeleri bozmaz. Belge iframe'i
+      allow-same-origin OLMADAN oluşturulur (opak origin).
+    -->
+    <link rel="stylesheet" href="./frame.css" />
+  </head>
+  <body>
+    <script src="./frame.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Köprü Testi</title></head>
+<body>
+<pre id="out"></pre>
+<script>
+  var r = {};
+  localStorage.clear();
+  localStorage.setItem('a', '1');
+  localStorage.b = 2;
+  localStorage['c'] = 'üç';
+  r.get = localStorage.getItem('a') + localStorage.b + localStorage['c'];
+  r.length = localStorage.length;
+  r.key1 = localStorage.key(1);
+  delete localStorage.b;
+  r.afterDelete = localStorage.getItem('b');
+  r.json = JSON.stringify(localStorage);
+  r.keys = Object.keys(localStorage).join(',');
+  r.instance = localStorage instanceof Storage;
+  sessionStorage.setItem('s', '1');
+  r.session = sessionStorage.getItem('s');
+  try { document.cookie = 'x=1'; r.cookie = document.cookie; } catch (e) { r.cookie = 'hata ' + e.name; }
+  try { indexedDB.open('db'); r.idb = 'açıldı'; } catch (e) { r.idb = 'hata ' + e.name; }
+  document.getElementById('out').textContent = JSON.stringify(r);
+  document.body.dataset.result = JSON.stringify(r);
+</script>
+</body>
+</html>

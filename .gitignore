@@ -1,0 +1,14 @@
+node_modules
+dist
+dev-dist
+test-results
+playwright-report
+*.local
+.vite
+*.tsbuildinfo
+release
+
+# Yerel çalışma dosyaları (tanıtım videoları, kişisel ders sayfaları, araç ayarları)
+/reklam/
+/deneme/
+.claude/

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Yapılacaklar Testi</title>
+<style>li.done{text-decoration:line-through}</style></head>
+<body>
+<h1>Yapılacaklar</h1>
+<form id="f"><input id="yeni" placeholder="Yeni madde"><button id="ekle">Ekle</button></form>
+<ul id="liste"></ul>
+<script>
+  var items = JSON.parse(localStorage.getItem('todos') || '[]');
+  function render() {
+    var ul = document.getElementById('liste'); ul.innerHTML = '';
+    items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    document.body.dataset.count = String(items.length);
+  }
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('yeni').value.trim(); if (!v) return;
+    items.push(v); localStorage.setItem('todos', JSON.stringify(items));
+    document.getElementById('yeni').value = ''; render();
+  });
+  render();
+</script>
+</body>
+</html>
