@@ -10,5 +10,6 @@ HTML ders sayfalarınız için yerel çalışan kişisel kitaplık.
 
 - `Raf-Kurulum-….exe`: Windows kurulumu
 - `Raf-Tasinabilir-….exe`: kurulumsuz Windows sürümü
+- `Raf-….apk`: Android
 
 EXE imzasız olduğu için Windows ilk açılışta uyarabilir: **Ek bilgi → Yine de çalıştır**.
